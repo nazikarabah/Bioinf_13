@@ -1,0 +1,2 @@
+Bwa extension trimming is used.
+/cephfs/volumes/hpc_home/k26135427/bd35acf6-ae16-4902-9c29-cc96703cca4e/group13-tools/mamba/envs/faqcs_208/lib/R/bin/exec/R: error while loading shared libraries: libgfortran.so.3: cannot open shared object file: No such file or directory

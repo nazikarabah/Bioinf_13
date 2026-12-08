@@ -1,0 +1,77 @@
+This is cutadapt 4.7 with Python 3.14.5
+Command line parameters: -j 2 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -o preprocess/pilot/ERR4553390.cutadapt.fastq.gz raw_fastq/ERR4553390.fastq.gz
+Processing single-end reads on 2 cores ...
+Finished in 459.355 s (12.672 µs/read; 4.73 M reads/minute).
+
+=== Summary ===
+
+Total reads processed:              36,249,280
+Reads with adapters:                 1,250,478 (3.4%)
+Reads written (passing filters):    36,249,280 (100.0%)
+
+Total basepairs processed: 3,054,607,524 bp
+Total written (filtered):  3,049,506,912 bp (99.8%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAAGAGCACACGTCTGAACTCCAGTCA; Type: regular 3'; Length: 33; Trimmed: 1250478 times
+
+Minimum overlap: 3
+No. of allowed errors:
+1-9 bp: 0; 10-19 bp: 1; 20-29 bp: 2; 30-33 bp: 3
+
+Bases preceding removed adapters:
+  A: 24.6%
+  C: 28.3%
+  G: 23.1%
+  T: 23.9%
+  none/other: 0.0%
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+3	677209	566395.0	0	677209
+4	239796	141598.8	0	239796
+5	112626	35399.7	0	112626
+6	80429	8849.9	0	80429
+7	71195	2212.5	0	71195
+8	65350	553.1	0	65350
+9	1757	138.3	0	16 1741
+10	1637	34.6	1	3 1634
+11	157	8.6	1	2 155
+12	11	2.2	1	1 10
+16	3	0.0	1	1 2
+17	1	0.0	1	0 1
+18	8	0.0	1	1 0 7
+19	6	0.0	1	0 1 5
+20	146	0.0	2	0 0 146
+21	3	0.0	2	0 0 3
+22	2	0.0	2	0 0 2
+26	2	0.0	2	0 0 2
+28	1	0.0	2	0 0 1
+30	51	0.0	3	0 0 0 51
+35	9	0.0	3	0 0 0 9
+36	5	0.0	3	0 0 0 5
+37	4	0.0	3	0 1 0 3
+38	7	0.0	3	0 0 1 6
+39	3	0.0	3	0 0 0 3
+40	6	0.0	3	0 0 0 6
+41	3	0.0	3	0 0 0 3
+42	6	0.0	3	0 0 0 6
+43	7	0.0	3	0 0 0 7
+44	2	0.0	3	0 0 0 2
+45	1	0.0	3	0 0 0 1
+46	1	0.0	3	0 0 0 1
+47	2	0.0	3	0 0 0 2
+48	5	0.0	3	0 0 0 5
+49	3	0.0	3	0 0 0 3
+50	4	0.0	3	0 0 0 4
+51	5	0.0	3	0 0 0 5
+52	1	0.0	3	0 0 0 1
+54	7	0.0	3	0 0 0 7
+55	1	0.0	3	0 0 0 1
+56	1	0.0	3	0 0 0 1
+57	1	0.0	3	0 0 0 1
+59	1	0.0	3	0 0 0 1
+60	1	0.0	3	0 0 0 1
+72	1	0.0	3	0 0 0 1
+84	1	0.0	3	0 0 0 1

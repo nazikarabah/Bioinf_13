@@ -21,6 +21,16 @@ Cutadapt found an adapter in 1,250,478 reads (3.4%) and wrote all
 
 ### FaQCs
 
+```bash
+mkdir -p preprocess/pilot/faqcs_ERR4553390
+"$HOME/group13-tools/bin/micromamba" run \
+  -r "$HOME/group13-tools/mamba" -n faqcs_208 \
+  FaQCs -t 2 -q 20 --min_L 30 -n 3 \
+  -u preprocess/pilot/ERR4553390.cutadapt.fastq.gz \
+  -d preprocess/pilot/faqcs_ERR4553390 \
+  > preprocess/pilot/ERR4553390.faqcs.log 2>&1
+```
+
 FaQCs processed 36,249,280 reads from the Cutadapt output and
 retained 36,249,139 reads. It discarded 141 reads: 138 were shorter
 than 30 bp and 3 were removed by the low-complexity filter (0.9).
@@ -28,7 +38,7 @@ Quality trimming at Q20 affected 84,578 reads (0.23%).
 
 The FaQCs log reports BWA extension trimming and an R error caused
 by a missing `libgfortran.so.3` library. The trimmed FASTQ was used
-for the subsequent FastQC run. The exact FaQCs command was not recovered.
+for the subsequent FastQC run. 
 
 ### FastQC after trimming
 
