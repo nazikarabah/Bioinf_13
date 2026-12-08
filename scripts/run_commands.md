@@ -55,6 +55,25 @@ sbatch -p cpu --cpus-per-task=1 --mem=4G --time=01:00:00 \
 
 ## 3. STAR genome indexing and pilot alignment
 
+### Reference files
+
+The genome FASTA and gene annotation GTF were downloaded from NCBI for
+the *Saccharomyces cerevisiae* CEN.PK113-7D assembly `GCA_000269885.1`.
+
+The following command was run from the CREATE project directory:
+
+```bash
+reference/tools/datasets download genome accession GCA_000269885.1 \
+  --include genome,gtf,gff3 \
+  --filename reference/CENPK113-7D_ncbi.zip
+```
+
+The files used to build the STAR index were:
+
+- Genome FASTA: `reference/CENPK113-7D.fa`
+- Gene annotation GTF: `reference/CENPK113-7D.gtf`
+
+
 ### STAR genome indexing
 
 Run from the CREATE project directory. STAR built the index from the

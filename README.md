@@ -26,8 +26,9 @@ STAR used the *Saccharomyces cerevisiae* CEN.PK113-7D reference assembly
 `GCA_000269885.1`. The FASTA and GTF used in this workflow came from NCBI.
 The original study used Ensembl Fungi annotation for the same assembly.
 
-Recorded software versions include FastQC 0.12.1, Cutadapt 4.7 and
-HTSeq 2.0.5. STAR was run in a Singularity container.
+Recorded software versions include FastQC 0.12.1, Cutadapt 4.7,
+FaQCs 2.08, STAR 2.6.1d, and HTSeq 2.0.5.
+STAR was run in a Singularity container.
 
 ## Files for downstream analysis
 
