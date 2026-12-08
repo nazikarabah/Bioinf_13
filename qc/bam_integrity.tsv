@@ -1,0 +1,7 @@
+sample_id	bam_path	status	exit_code
+ERR4553381	alignment/ERR4553381/Aligned.sortedByCoord.out.bam	PASS	0
+ERR4553382	alignment/ERR4553382/Aligned.sortedByCoord.out.bam	PASS	0
+ERR4553383	alignment/ERR4553383/Aligned.sortedByCoord.out.bam	PASS	0
+ERR4553389	alignment/ERR4553389/Aligned.sortedByCoord.out.bam	PASS	0
+ERR4553390	alignment/ERR4553390_retry/Aligned.sortedByCoord.out.bam	PASS	0
+ERR4553391	alignment/ERR4553391/Aligned.sortedByCoord.out.bam	PASS	0
