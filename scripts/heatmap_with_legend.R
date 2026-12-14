@@ -4,9 +4,14 @@
 .libPaths(c(path.expand("~/R/library-4.5"), .libPaths()))
 suppressPackageStartupMessages(library(ggplot2))
 
-# Read the distance matrix made by the validation script.
+# Find the project folder
+root <- path.expand(
+  Sys.getenv("RNASEQ_PROJECT_DIR", "~/rnaseq-person-b")
+)
+
+# Read the distance matrix from the validation script
 distance <- as.matrix(read.csv(
-  "~/rnaseq-person-b/results/sample_distance_matrix.csv",
+  file.path(root, "results", "sample_distance_matrix.csv"),
   row.names = 1,
   check.names = FALSE
 ))
