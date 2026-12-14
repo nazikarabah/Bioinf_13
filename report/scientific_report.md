@@ -1,10 +1,12 @@
 # Scientific Report
 
 ## 1. Introduction
+Nazik
 
 ## 2. Methods
 
 ### 2.1 RNA-seq preprocessing and alignment
+Elliot
 
 ### 2.2 Differential gene-expression analysis
 
@@ -17,6 +19,7 @@ Variance-stabilised counts were used for principal component analysis (PCA) of t
 ## 3. Results
 
 ### 3.1 Sequencing and alignment results
+Elliot
 
 ### 3.2 Differential gene expression
 
@@ -27,5 +30,6 @@ Principal component analysis (PCA) showed clear separation between the original 
 Sample-distance analysis supported this pattern, with mean within-group Euclidean distances of 11.86 for the original strain and 24.52 for the evolved strain, compared with 53.95 between strains (Figure 3). These findings indicate substantial differences in gene expression between the two strains, alongside greater variability among the evolved replicates.
 
 ## 4. Discussion
+Nazik
 
 ## 5. References
