@@ -1,28 +1,28 @@
-# Sample-distance heatmap with a colour-scale legend
+#!/usr/bin/env Rscript
+# Draw the final sample-distance heatmap with a colour legend.
 
 .libPaths(c(path.expand("~/R/library-4.5"), .libPaths()))
 suppressPackageStartupMessages(library(ggplot2))
 
-# Read the sample distances already calculated
+# Read the distance matrix made by the validation script.
 distance <- as.matrix(read.csv(
   "~/rnaseq-person-b/results/sample_distance_matrix.csv",
   row.names = 1,
   check.names = FALSE
 ))
 
-# Preserve clustering-based sample order
-order <- hclust(as.dist(distance))$labels[
-  hclust(as.dist(distance))$order
-]
+# Keep similar samples next to each other.
+sample_clusters <- hclust(as.dist(distance))
+order <- sample_clusters$labels[sample_clusters$order]
 
-# Convert matrix into plotting format
+# Put the distances into a format ggplot can use.
 df <- as.data.frame(as.table(distance))
 colnames(df) <- c("Sample1", "Sample2", "Distance")
 
 df$Sample1 <- factor(df$Sample1, levels = order)
 df$Sample2 <- factor(df$Sample2, levels = rev(order))
 
-# Create heatmap with labelled colour scale
+# Draw the heatmap and show what the colours mean.
 p <- ggplot(df, aes(Sample1, Sample2, fill = Distance)) +
   geom_tile(colour = "white", linewidth = 0.6) +
   scale_fill_gradientn(
