@@ -1,4 +1,3 @@
-
 # Bioinf_13
 
 ## RNA-seq preprocessing and gene counting
@@ -37,64 +36,46 @@ Recorded software versions include FastQC 0.12.1, Cutadapt 4.7, FaQCs 2.08, STAR
 
 ### Overview
 
-Differential gene-expression analysis was carried out in R using DESeq2 to compare the original (`Chassis_F`) and evolved (`E_Chassis_F`) yeast strains.
+I used DESeq2 in R to compare gene expression between the original (`Chassis_F`) and evolved (`E_Chassis_F`) yeast strains, using three biological replicates per group.
 
-The analysis used six RNA-seq samples, with three biological replicates in each group.
+### Analysis
 
-### Analysis steps
-
-1. Read the raw gene-count matrix and sample metadata.
-2. Check that the sample IDs and conditions match.
-3. Remove genes with zero counts across all samples.
-4. Run DESeq2 with the original strain as the reference.
-5. Identify differentially expressed genes using an adjusted p-value below 0.05.
-6. Apply an additional absolute log2 fold-change threshold of at least 1 to identify twofold expression changes.
-7. Generate PCA, volcano and sample-distance heatmap figures.
-8. Validate the results and save the analysis outputs.
+1. Loaded the raw gene-count matrix and sample metadata, checking that all six sample IDs matched.
+2. Removed genes with zero counts across all samples.
+3. Ran DESeq2 with `Chassis_F` as the reference condition.
+4. Used Benjamini–Hochberg-adjusted p-values below 0.05 to identify statistically significant genes.
+5. Applied an additional absolute log2 fold-change threshold of at least 1 to identify genes with twofold expression differences.
+6. Generated PCA, volcano and sample-distance heatmap plots, and checked the results against the initial analysis.
 
 ### Main results
 
-- **5,448 genes** analysed after removing 3 genes with zero counts.
-- **3,136 genes** with adjusted p-values below 0.05.
-- **742 genes** meeting both the adjusted p-value and twofold-change thresholds.
-- **420 genes upregulated** and **322 downregulated** in the evolved strain.
-- PCA showed clear separation between the original and evolved samples, with PC1 explaining 93% of the variance and PC2 explaining 6%.
-- Sample-distance analysis showed greater variability among evolved replicates.
+- 5,448 genes were analysed after excluding three genes with zero counts.
+- 3,136 genes had an adjusted p-value below 0.05.
+- 742 genes met both the significance and twofold-change thresholds: 420 upregulated and 322 downregulated in evolved yeast.
+- The PCA separated the original and evolved samples, with PC1 explaining 93% of the variance and PC2 explaining 6%.
+- Sample-distance analysis showed greater variation between evolved replicates than between original replicates.
 
-### R scripts
+### Scripts and files
 
-The following files are available in the `scripts/` folder:
+The scripts in `scripts/` are:
 
-- `deseq2_fumarate.R` — DESeq2 differential expression analysis.
+- `deseq2_fumarate.R` — DESeq2 differential-expression analysis and summary table.
 - `plot_pca.R` — PCA of the 500 most variable genes.
-- `plot_volcano.R` — Volcano plot of differential expression results.
-- `validate_fumarate.R` — Statistical validation and sample-distance calculations.
-- `heatmap_with_legend.R` — Sample-distance heatmap with a colour legend.
+- `plot_volcano.R` — Volcano plot of differential-expression results.
+- `validate_fumarate.R` — Results validation and sample-distance calculations.
+- `heatmap_with_legend.R` — Sample-distance heatmap with colour legend.
 
-### Figures
-
-The final plots are saved in the `figures/` folder:
+The three final plots are in `figures/`:
 
 - `PCA_fumarate_final.png`
 - `Volcano_fumarate_final.png`
 - `Sample_distance_heatmap_final.png`
 
-### Results and metadata
-
-The `results/` folder contains:
-
-- `DESeq2_fumarate_results.csv`
-- `DESeq2_fumarate_summary.csv`
-- `PCA_fumarate_coordinates.csv`
-- `sample_distance_matrix.csv`
-- `sample_distance_pairs.csv`
-- `software_versions.txt`
-
-The sample conditions used for DESeq2 are recorded in `metadata/real_sample_metadata.csv`.
+Outputs are in `results/`, including `DESeq2_fumarate_results.csv`, `DESeq2_fumarate_summary.csv`, `PCA_fumarate_coordinates.csv`, `sample_distance_matrix.csv`, `sample_distance_pairs.csv`, and `software_versions.txt`. The DESeq2 group assignments are in `metadata/real_sample_metadata.csv`.
 
 ### Running the analysis
 
-The R scripts should be run in this order:
+The R scripts were run on King's CREATE HPC with R 4.5.1. Run them in this order:
 
 1. `deseq2_fumarate.R`
 2. `plot_pca.R`
@@ -102,19 +83,21 @@ The R scripts should be run in this order:
 4. `validate_fumarate.R`
 5. `heatmap_with_legend.R`
 
-The analysis was tested on King's CREATE HPC using R 4.5.1. The five scripts completed successfully, and the DESeq2 results were numerically consistent with the original analysis.
+The five scripts completed successfully in a separate test project. DESeq2 output values were numerically equivalent to the earlier results, and the genes' up/down/other classifications were unchanged.
 
-See [README_Hamnah.md](../main/README_Hamnah.md) for additional details.
+**Note:** The scripts use `RNASEQ_PROJECT_DIR` (defaulting to `~/rnaseq-person-b`) to locate most project files. The heatmap script contains paths specific to the CREATE directory and should be adjusted when running the workflow elsewhere.
+
+More detail is available in [README_Hamnah.md](README_Hamnah.md).
 
 ---
 
-## Scientific reproducibility and comparison with the published study — Nazik
+## Scientific reproducibility and published-study comparison — Nazik
 
 ### Comparison with the original study
 
 *To be completed by Nazik.*
 
-### Similarities and differences in the findings
+### Similarities and differences in findings
 
 *To be completed by Nazik.*
 
@@ -130,6 +113,4 @@ See [README_Hamnah.md](../main/README_Hamnah.md) for additional details.
 
 ## Scientific report
 
-The group's scientific report is available in [report/scientific_report.md](report/scientific_report.md).
-
-The report contains the Introduction, Methods, Results and Discussion, combining contributions from all three group members.
+The shared report is in [report/scientific_report.md](report/scientific_report.md).
