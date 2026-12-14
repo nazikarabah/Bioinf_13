@@ -51,7 +51,7 @@ p <- ggplot(df, aes(Sample1, Sample2, fill = Distance)) +
   )
 
 ggsave(
-  "~/rnaseq-person-b/figures/Sample_distance_heatmap_final.png",
+  file.path(root, "figures", "Sample_distance_heatmap_final.png"),
   p,
   width = 9,
   height = 7,
