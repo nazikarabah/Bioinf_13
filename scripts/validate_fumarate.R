@@ -1,5 +1,6 @@
 #!/usr/bin/env Rscript
-# Independent validation of outputs + sample-to-sample distances.
+# Check the DESeq2 results and compare distances between samples.
+
 local_lib <- path.expand('~/R/library-4.5')
 if (dir.exists(local_lib)) .libPaths(c(local_lib, .libPaths()))
 suppressPackageStartupMessages(library(DESeq2))
@@ -25,7 +26,7 @@ cat('Downregulated: adjusted p < 0.05 AND log2FC <= -1:',sum(down),'\n')
 cat('Both thresholds total:',sum(up|down),'\n')
 cat('Significant but < 2-fold change:',sum(significant & !(up|down)),'\n')
 cat('Invalid adjusted p-values:',sum(!valid),'\n')
-# Do not assert historical counts: emit a warning if they differ.
+# Flag any differences from the results previously reported.
 if (nrow(dds)!=5448 || sum(significant)!=3136 || sum(up)!=420 || sum(down)!=322)
   warning('Counts differ from earlier reported results; investigate before reporting.')
 
@@ -34,7 +35,7 @@ distance <- as.matrix(dist(t(assay(vsd))))
 write.csv(distance,file.path(results_dir,'sample_distance_matrix.csv'))
 cat('\n--- SAMPLE DISTANCE MATRIX (variance-stabilised counts) ---\n')
 print(round(distance,2))
-# Quantify within- and between-group distances; useful alongside PCA.
+# Compare distances within each strain and between strains.
 cond <- as.character(colData(dds)$condition)
 pairs <- which(upper.tri(distance),arr.ind=TRUE)
 pair_table <- data.frame(sample_1=rownames(distance)[pairs[,1]],
@@ -47,7 +48,7 @@ cat('\n--- DISTANCES BY RELATIONSHIP ---\n')
 print(aggregate(distance~relationship,data=pair_table,
                 FUN=function(x) c(mean=mean(x),min=min(x),max=max(x))))
 
-# Base-R heatmap: no extra package installation required.
+# Make a basic heatmap as well as saving the distance values.
 png(file.path(fig_dir,'Sample_distance_heatmap.png'),
     width=2300,height=2100,res=300)
 heatmap(distance,Rowv=as.dendrogram(hclust(as.dist(distance))),
