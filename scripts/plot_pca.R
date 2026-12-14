@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# PCA QC: variance-stabilised counts, 500 most variable genes.
-# Labels are sample suffixes; full IDs are in the saved coordinates CSV.
+# Check whether the original and evolved samples group together in a PCA plot.
+
 local_lib <- path.expand('~/R/library-4.5')
 if (dir.exists(local_lib)) .libPaths(c(local_lib, .libPaths()))
 suppressPackageStartupMessages(library(DESeq2))
@@ -11,12 +11,12 @@ fig_dir <- file.path(root,'figures')
 dir.create(fig_dir, showWarnings=FALSE, recursive=TRUE)
 results_dir <- file.path(root,'results')
 dds <- readRDS(file.path(results_dir,'DESeq2_fumarate_dds.rds'))
-# blind=TRUE: exploration of sample structure independent of design.
+# Use a blind transformation to look at overall differences between samples.
 vsd <- vst(dds, blind=TRUE)
 pca <- plotPCA(vsd, intgroup='condition', ntop=500, returnData=TRUE)
 percent_var <- round(100 * attr(pca,'percentVar'))
 pca$short_id <- sub('^ERR455','',pca$name)   # e.g. 3381
-# Explicit offsets keep nearby original-replicate labels from colliding.
+# Move a few labels so they do not overlap.
 offsets <- c(ERR4553381=0.65, ERR4553382=1.05, ERR4553383=-0.75,
              ERR4553389=0.65, ERR4553390=-0.65, ERR4553391=0.65)
 pca$label_y <- pca$PC2 + offsets[as.character(pca$name)]
